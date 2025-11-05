@@ -1,0 +1,33 @@
+<div class="card">
+    <div class="card-header">
+        Pridėti naują inventorizuojamą įrašą
+    </div>
+    <div class="card-body">
+         <div class="alert alert-danger mb-3" *ngIf="isError">
+            {{ errorMessage }}
+        </div>
+        <table class="table" *ngIf="!isLoading && !isError">
+            <thead>
+                <tr>
+                    <th>Nr.</th>
+                    <th>Inventorizacijos nr.</th>
+                    <th>Pavadinimas</th>
+                    <th>Vieta</th>
+                    <th>Veiksmai</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of items; let i=index">
+                    <td>{{ i+1 }}</td>
+                    <td>{{ item.inv_number }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.locations }}</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="alert alert-info" *ngIf="isLoading">
+            Informacija keliama į serverį
+        </div>
+    </div>
+</div>

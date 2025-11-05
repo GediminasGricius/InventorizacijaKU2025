@@ -3,7 +3,10 @@
         Pridėti naują inventorizuojamą įrašą
     </div>
     <div class="card-body">
-        <form [formGroup]="newItemForm" (ngSubmit)="submitForm()">
+         <div class="alert alert-danger mb-3" *ngIf="isError">
+            {{ errorMessage }}
+        </div>
+        <form *ngIf="!isLoading" [formGroup]="newItemForm" (ngSubmit)="submitForm()">
 
             <div class="mb-3">
                 <label for="" class="form-label">Inventorizacijos numeris</label>
@@ -47,5 +50,8 @@
             </div>
 
         </form>
+        <div class="alert alert-info" *ngIf="isLoading">
+            Informacija keliama į serverį
+        </div>
     </div>
 </div>
