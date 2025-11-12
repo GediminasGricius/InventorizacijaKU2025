@@ -2,7 +2,7 @@
   <a class="navbar-brand" href="#">Navbar</a>
  
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
+    <ul class="navbar-nav mr-auto" *ngIf="isLoggedIn">
       <li class="nav-item active">
         <a class="nav-link" routerLink="/" href="/">Inventorizuotų daiktų sąrašas</a>
       </li>
@@ -11,8 +11,12 @@
       </li>
       
     </ul>
+
+   
    
   </div>
+   <a class="btn btn-info float-end mr-3" *ngIf="!isLoggedIn" routerLink="/login" >Prisijungti</a>
+   <a class="btn btn-warning float-end mr-3" *ngIf="isLoggedIn" (click)="logout()" >Atsijungti</a>
 </nav>
 
 
