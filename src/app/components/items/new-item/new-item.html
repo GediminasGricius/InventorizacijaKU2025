@@ -13,10 +13,10 @@
                 <input type="text" name="" id="" 
                     class="form-control" 
                     formControlName="inv_number"
-                    [class.is-invalid]="! newItemForm.get('inv_number')?.valid && newItemForm.get('inv_number')?.touched"
+                    [class.is-invalid]="(! newItemForm.get('inv_number')?.valid && newItemForm.get('inv_number')?.touched) && ! newItemForm.get('inv_number')?.pending"
                     
                     >
-                    <div class="helper-block" *ngIf="! newItemForm.get('inv_number')?.valid && newItemForm.get('inv_number')?.touched">Inventorizacijos kodas turi būti nuo 4 iki 8 simbolių</div>
+                    <div class="helper-block" *ngIf="(! newItemForm.get('inv_number')?.valid && newItemForm.get('inv_number')?.touched) && ! newItemForm.get('inv_number')?.pending">Inventorizacijos kodas turi būti nuo 4 iki 8 simbolių</div>
 
             </div>
             <div class="mb-3">

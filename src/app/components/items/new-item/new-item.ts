@@ -1,8 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { FormArray, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Component, inject } from '@angular/core';
+import { AbstractControl, FormArray, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ItemsService } from '../../../services/items-service';
 import { Router } from '@angular/router';
+import { error } from 'node:console';
+import { map, Observable } from 'rxjs';
 
 @Component({
   selector: 'app-new-item',
@@ -20,7 +22,7 @@ export class NewItem {
   
   constructor(private itemsService:ItemsService, private router:Router){
     this.newItemForm=new FormGroup({
-      'inv_number':new FormControl(null, [Validators.required, Validators.minLength(4), Validators.maxLength(8), this.validateInvNumber], []),
+      'inv_number':new FormControl(null, [Validators.required, Validators.minLength(4), Validators.maxLength(8), this.validateInvNumber, this.validateUniqueInvNumber], [NewItem.createUniqueInvNumberValidator(itemsService)]),
       'name':new FormControl(null,[Validators.required, Validators.minLength(4), Validators.maxLength(32)],[]),
       'locations':new FormArray([
         new FormControl(null, [Validators.required])
@@ -59,8 +61,41 @@ export class NewItem {
       return null;
     }
     return {error:"Neteisingas kodas"};
-    
   }
+
+  private validateUniqueInvNumber(control:FormControl):ValidationErrors | null{
+   /* 
+   const itemsService=inject(ItemsService);
+    const items=itemsService.items;
+
+    if ( items.some(i => i.inv_number == control.value )  ){
+      return {error:"Toks įrašas egzistuoja"};
+    }
+*/
+    return null;
+  }
+
+  static createUniqueInvNumberValidator(itemsService:ItemsService){
+    return   (control: AbstractControl): Promise<ValidationErrors | null> | Observable<ValidationErrors | null>=>{
+      return itemsService.getItems().pipe( 
+        map((data)=>{
+          if ( data.some(i=> i.inv_number == control.value)){
+            console.log("Toks įrašas egzistuoja");
+            return {
+              error:"Toks įrašas egzistuoja"
+            };
+          }else{
+            return null;
+          }
+
+
+          
+        }));
+    }
+
+  }
+
+
 
   get locations(){
     return (this.newItemForm.get('locations') as FormArray).controls;

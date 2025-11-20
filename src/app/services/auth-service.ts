@@ -36,7 +36,7 @@ export class AuthService {
         returnSecureToken:true
       }).pipe(
         tap((data)=>{
-          this.onLogin(this.idToken);
+          this.onLogin(data.idToken);
         })
       );   
   }
@@ -49,7 +49,7 @@ export class AuthService {
               returnSecureToken:true
       }).pipe(
         tap((data)=>{
-          this.onLogin(this.idToken);
+          this.onLogin(data.idToken);
         })
       );  
   }

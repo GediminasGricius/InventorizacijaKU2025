@@ -11,6 +11,8 @@ import { Router } from '@angular/router';
 export class ItemsService {
   private url="https://inventoriacijaku2025-default-rtdb.europe-west1.firebasedatabase.app/inventorization";
 
+  public items:Item[]=[]; 
+
   constructor (private http:HttpClient, private authService:AuthService, private router:Router){
 
   }
@@ -33,11 +35,18 @@ export class ItemsService {
           items.push(data[k]);
         }
         return items;
+      }), 
+      tap((data)=>{
+        this.items=data;
       })
     );
   }
 
   public addItem(item:Item) {
-    return this.http.post(this.url+".json", item);
+    return this.http.post(this.url+".json", item, {
+      params:{
+        auth:this.authService.idToken
+      }
+    });
   }
 }
